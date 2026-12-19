@@ -57,4 +57,781 @@
 
     header p {
       font-size: 1.05rem;
-      opacity: 0
+      opacity: 0.95;
+      max-width: 680px;
+      margin: 0 auto 16px;
+    }
+
+    .student-info {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .student-info input {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.95rem;
+      width: 240px;
+      outline: none;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .progress-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.35s ease;
+    }
+
+    .progress-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .section-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .question-item {
+      margin-bottom: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .question-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .question-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .opt-label:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .opt-label input {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--secondary-light);
+      border: 2px dashed var(--secondary);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .word-chip {
+      background: #fff;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .word-chip:hover, .word-chip.active {
+      background: var(--secondary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .fill-input {
+      width: 100%;
+      max-width: 260px;
+      padding: 9px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      outline: none;
+      margin-top: 6px;
+      background: #fff;
+    }
+
+    .fill-input:focus {
+      border-color: var(--primary);
+    }
+
+    .tf-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .match-prompt {
+      flex: 1;
+      min-width: 220px;
+      font-weight: 700;
+    }
+
+    .match-select {
+      min-width: 240px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: #fff;
+      outline: none;
+      color: var(--text);
+    }
+
+    .match-select:focus {
+      border-color: var(--primary);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .correct .feedback,
+    .wrong .feedback {
+      display: block;
+    }
+
+    .correct .feedback {
+      color: #15803d;
+    }
+
+    .wrong .feedback {
+      color: #b91c1c;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    #resultBox {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 3px solid var(--primary);
+      box-shadow: 0 10px 30px rgba(15, 118, 110, 0.15);
+      margin-top: 10px;
+    }
+
+    #resultBox h3 {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 6px solid var(--primary);
+      font-weight: 800;
+    }
+
+    .score-circle .num {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .score-circle .pct {
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    #motivationText {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-top: 2px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ورقة عمل تفاعلية: الأحافير والوقود الأحفوري والتربة</h1>
+    <p>اقرأ الأسئلة جيداً ثم أجب عليها، وبعد الانتهاء اضغط على زر «إرسال وتصحيح الإجابات» لمعرفة درجتك فوراً.</p>
+    <div class="student-info">
+      <input type="text" id="studentName" placeholder="اسم الطالب / الطالبة" />
+      <input type="text" id="studentClass" placeholder="الصف / الفصل" />
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <span class="progress-text" id="progressLabel">تمت الإجابة على: 0 / 20</span>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- القسم الأول: اختيار من متعدد -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-badge">القسم الأول</span>
+        <h2>اختر الإجابة الصحيحة (5 درجات)</h2>
+      </div>
+
+      <div class="question-item" data-qid="q1" data-type="radio" data-answer="د">
+        <div class="q-title">1. أي مما يلي يُعد مورداً طبيعياً غير متجدد؟</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q1" value="أ"> الماء</label>
+          <label class="opt-label"><input type="radio" name="q1" value="ب"> الهواء</label>
+          <label class="opt-label"><input type="radio" name="q1" value="ج"> النباتات</label>
+          <label class="opt-label"><input type="radio" name="q1" value="د"> الفحم الحجري</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="q2" data-type="radio" data-answer="ج">
+        <div class="q-title">2. أي مما يلي يُعد مورداً طبيعياً متجدداً؟</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q2" value="أ"> الفحم الحجري</label>
+          <label class="opt-label"><input type="radio" name="q2" value="ب"> الغاز الطبيعي</label>
+          <label class="opt-label"><input type="radio" name="q2" value="ج"> الماء</label>
+          <label class="opt-label"><input type="radio" name="q2" value="د"> النفط</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="q3" data-type="radio" data-answer="أ">
+        <div class="q-title">3. أي طبقات التربة تحتوي على بقايا المخلوقات الحية المتحللة (الدُبال)؟</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q3" value="أ"> الطبقة السطحية</label>
+          <label class="opt-label"><input type="radio" name="q3" value="ب"> الطبقة تحت السطحية</label>
+          <label class="opt-label"><input type="radio" name="q3" value="ج"> الطبقة الصخرية</label>
+          <label class="opt-label"><input type="radio" name="q3" value="د"> سطح الصخور الصلبة</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="q4" data-type="radio" data-answer="ب">
+        <div class="q-title">4. أي الترب التالية تحتفظ بأكبر كمية من الماء؟</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q4" value="أ"> التربة الرملية</label>
+          <label class="opt-label"><input type="radio" name="q4" value="ب"> التربة الطينية</label>
+          <label class="opt-label"><input type="radio" name="q4" value="ج"> التربة الغرينية</label>
+          <label class="opt-label"><input type="radio" name="q4" value="د"> التربة الصخرية</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="q5" data-type="radio" data-answer="أ">
+        <div class="q-title">5. أي مما يلي يُعد من أنواع الوقود الأحفوري؟</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="q5" value="أ"> النفط</label>
+          <label class="opt-label"><input type="radio" name="q5" value="ب"> الرياح</label>
+          <label class="opt-label"><input type="radio" name="q5" value="ج"> الكهرباء</label>
+          <label class="opt-label"><input type="radio" name="q5" value="د"> المياه الجارية</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: أكمل الفراغ -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-badge">القسم الثاني</span>
+        <h2>اكتب المصطلح العلمي المناسب في الفراغ (6 درجات)</h2>
+      </div>
+
+      <p style="margin-bottom:10px; font-weight:600; color:var(--muted);">
+        انقر على مربع الفراغ ثم اختر المصطلح من بنك الكلمات، أو اكتبه مباشرة:
+      </p>
+      <div class="word-bank" id="wordBank">
+        <span class="word-chip" data-word="الأحافير">الأحافير</span>
+        <span class="word-chip" data-word="مورداً متجدداً">مورداً متجدداً</span>
+        <span class="word-chip" data-word="الطاقة الشمسية">الطاقة الشمسية</span>
+        <span class="word-chip" data-word="الدبال">الدبال</span>
+        <span class="word-chip" data-word="مورداً غير متجدد">مورداً غير متجدد</span>
+        <span class="word-chip" data-word="الوقود">الوقود</span>
+      </div>
+
+      <div class="question-item" data-qid="f1" data-type="text" data-answer="الأحافير|أحافير|الاحافير">
+        <div class="q-title">6. الطبعات نوع من <input type="text" class="fill-input" name="f1" placeholder="اكتب المصطلح هنا"></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="f2" data-type="text" data-answer="مورداً متجدداً|مورد متجدد|موردا متجددا">
+        <div class="q-title">7. يُعد كل من الماء والهواء <input type="text" class="fill-input" name="f2" placeholder="اكتب المصطلح هنا"></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="f3" data-type="text" data-answer="الطاقة الشمسية|الطاقه الشمسيه">
+        <div class="q-title">8. تُسمى الطاقة التي نستمدها من الشمس <input type="text" class="fill-input" name="f3" placeholder="اكتب المصطلح هنا"></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="f4" data-type="text" data-answer="الدبال|الدُبال|دبال">
+        <div class="q-title">9. بقايا النباتات والحيوانات المتحللة في التربة تُكوّن <input type="text" class="fill-input" name="f4" placeholder="اكتب المصطلح هنا"></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="f5" data-type="text" data-answer="مورداً غير متجدد|مورد غير متجدد|موردا غير متجدد">
+        <div class="q-title">10. يُعد الوقود الأحفوري <input type="text" class="fill-input" name="f5" placeholder="اكتب المصطلح هنا"></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="f6" data-type="text" data-answer="الوقود|وقود">
+        <div class="q-title">11. المادة التي يتم حرقها للحصول على الطاقة هي <input type="text" class="fill-input" name="f6" placeholder="اكتب المصطلح هنا"></div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: صح وخطأ -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-badge">القسم الثالث</span>
+        <h2>ضع علامة (صح) أو (خطأ) أمام العبارات التالية (5 درجات)</h2>
+      </div>
+
+      <div class="question-item" data-qid="tf1" data-type="radio" data-answer="صح">
+        <div class="q-title">12. تساعد الأحافير العلماء في تقدير عمر الأرض الذي يُقدر بملايين السنين.</div>
+        <div class="tf-row">
+          <label class="opt-label"><input type="radio" name="tf1" value="صح"> ✔️ صح</label>
+          <label class="opt-label"><input type="radio" name="tf1" value="خطأ"> ❌ خطأ</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="tf2" data-type="radio" data-answer="خطأ">
+        <div class="q-title">13. يمكن تعويض الوقود الأحفوري بسهولة وخلال وقت قصير.</div>
+        <div class="tf-row">
+          <label class="opt-label"><input type="radio" name="tf2" value="صح"> ✔️ صح</label>
+          <label class="opt-label"><input type="radio" name="tf2" value="خطأ"> ❌ خطأ</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="tf3" data-type="radio" data-answer="صح">
+        <div class="q-title">14. تتكون التربة من خليط من المعادن وفتات الصخور والدُبال والماء والهواء.</div>
+        <div class="tf-row">
+          <label class="opt-label"><input type="radio" name="tf3" value="صح"> ✔️ صح</label>
+          <label class="opt-label"><input type="radio" name="tf3" value="خطأ"> ❌ خطأ</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="tf4" data-type="radio" data-answer="خطأ">
+        <div class="q-title">15. التربة الرملية تحتفظ بالماء أكثر من التربة الطينية.</div>
+        <div class="tf-row">
+          <label class="opt-label"><input type="radio" name="tf4" value="صح"> ✔️ صح</label>
+          <label class="opt-label"><input type="radio" name="tf4" value="خطأ"> ❌ خطأ</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="tf5" data-type="radio" data-answer="صح">
+        <div class="q-title">16. تتكون أحفورة النموذج عندما تتجمع المعادن الذائبة داخل القالب وتتصلب.</div>
+        <div class="tf-row">
+          <label class="opt-label"><input type="radio" name="tf5" value="صح"> ✔️ صح</label>
+          <label class="opt-label"><input type="radio" name="tf5" value="خطأ"> ❌ خطأ</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- القسم الرابع: التوصيل -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="section-badge">القسم الرابع</span>
+        <h2>صِل العمود (أ) بما يناسبه من العمود (ب) (4 درجات)</h2>
+      </div>
+
+      <div class="question-item" data-qid="m1" data-type="select" data-answer="د">
+        <div class="match-row">
+          <div class="match-prompt">17. الوقود الأحفوري</div>
+          <select class="match-select" name="m1">
+            <option value="">-- اختر الإجابة المناسبة --</option>
+            <option value="أ">بقايا نباتات وحيوانات متحللة في التربة</option>
+            <option value="ب">طاقة متجددة ونظيفة نستمدها من الشمس</option>
+            <option value="ج">خليط من المعادن وفتات الصخور والدبال</option>
+            <option value="د">الفحم الحجري والنفط والغاز الطبيعي</option>
+          </select>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="m2" data-type="select" data-answer="أ">
+        <div class="match-row">
+          <div class="match-prompt">18. الدُبال</div>
+          <select class="match-select" name="m2">
+            <option value="">-- اختر الإجابة المناسبة --</option>
+            <option value="أ">بقايا نباتات وحيوانات متحللة في التربة</option>
+            <option value="ب">طاقة متجددة ونظيفة نستمدها من الشمس</option>
+            <option value="ج">خليط من المعادن وفتات الصخور والدبال</option>
+            <option value="د">الفحم الحجري والنفط والغاز الطبيعي</option>
+          </select>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="m3" data-type="select" data-answer="ج">
+        <div class="match-row">
+          <div class="match-prompt">19. التربة</div>
+          <select class="match-select" name="m3">
+            <option value="">-- اختر الإجابة المناسبة --</option>
+            <option value="أ">بقايا نباتات وحيوانات متحللة في التربة</option>
+            <option value="ب">طاقة متجددة ونظيفة نستمدها من الشمس</option>
+            <option value="ج">خليط من المعادن وفتات الصخور والدبال</option>
+            <option value="د">الفحم الحجري والنفط والغاز الطبيعي</option>
+          </select>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question-item" data-qid="m4" data-type="select" data-answer="ب">
+        <div class="match-row">
+          <div class="match-prompt">20. الطاقة الشمسية</div>
+          <select class="match-select" name="m4">
+            <option value="">-- اختر الإجابة المناسبة --</option>
+            <option value="أ">بقايا نباتات وحيوانات متحللة في التربة</option>
+            <option value="ب">طاقة متجددة ونظيفة نستمدها من الشمس</option>
+            <option value="ج">خليط من المعادن وفتات الصخور والدبال</option>
+            <option value="د">الفحم الحجري والنفط والغاز الطبيعي</option>
+          </select>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" onclick="checkAnswers()">إرسال وتصحيح الإجابات</button>
+      <button type="button" class="btn btn-secondary" onclick="resetWorksheet()">إعادة المحاولة</button>
+    </div>
+
+    <div id="resultBox">
+      <h3 id="resultTitle">نتيجتك</h3>
+      <div class="score-circle">
+        <span class="num" id="scoreNum">0 / 20</span>
+        <span class="pct" id="scorePct">0%</span>
+      </div>
+      <p id="motivationText"></p>
+    </div>
+  </main>
+
+  <footer>
+    معلمة المادة: هيفاء القحطاني
+  </footer>
+
+  <script>
+    let activeInput = null;
+    const totalQuestions = 20;
+
+    document.querySelectorAll('.fill-input').forEach(inp => {
+      inp.addEventListener('focus', () => { activeInput = inp; });
+      inp.addEventListener('input', updateProgress);
+    });
+
+    document.querySelectorAll('.word-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const word = chip.getAttribute('data-word');
+        if (activeInput) {
+          activeInput.value = word;
+          activeInput.focus();
+          updateProgress();
+        } else {
+          const firstEmpty = Array.from(document.querySelectorAll('.fill-input')).find(i => !i.value.trim());
+          if (firstEmpty) {
+            firstEmpty.value = word;
+            activeInput = firstEmpty;
+            updateProgress();
+          }
+        }
+      });
+    });
+
+    document.querySelectorAll('input[type="radio"], select').forEach(el => {
+      el.addEventListener('change', updateProgress);
+    });
+
+    function normalizeText(str) {
+      return (str || '')
+        .trim()
+        .replace(/[\u064B-\u0652]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ');
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      document.querySelectorAll('.question-item').forEach(item => {
+        const type = item.dataset.type;
+        const qid = item.dataset.qid;
+        if (type === 'radio') {
+          if (item.querySelector(`input[name="${qid}"]:checked`)) answered++;
+        } else if (type === 'text') {
+          const inp = item.querySelector('input[type="text"]');
+          if (inp && inp.value.trim() !== '') answered++;
+        } else if (type === 'select') {
+          const sel = item.querySelector('select');
+          if (sel && sel.value !== '') answered++;
+        }
+      });
+      const pct = Math.round((answered / totalQuestions) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `تمت الإجابة على: ${answered} / ${totalQuestions}`;
+    }
+
+    function checkAnswers() {
+      let score = 0;
+
+      document.querySelectorAll('.question-item').forEach(item => {
+        const type = item.dataset.type;
+        const qid = item.dataset.qid;
+        const expectedRaw = item.dataset.answer;
+        const fb = item.querySelector('.feedback');
+        item.classList.remove('correct', 'wrong');
+
+        let isCorrect = false;
+        let correctDisplay = expectedRaw.split('|')[0];
+
+        if (type === 'radio') {
+          const checked = item.querySelector(`input[name="${qid}"]:checked`);
+          if (checked && checked.value === expectedRaw) {
+            isCorrect = true;
+          }
+        } else if (type === 'text') {
+          const inp = item.querySelector('input[type="text"]');
+          const userVal = normalizeText(inp.value);
+          const accepted = expectedRaw.split('|').map(normalizeText);
+          if (accepted.includes(userVal)) {
+            isCorrect = true;
+          }
+        } else if (type === 'select') {
+          const sel = item.querySelector('select');
+          if (sel.value === expectedRaw) {
+            isCorrect = true;
+          }
+          const correctOpt = sel.querySelector(`option[value="${expectedRaw}"]`);
+          if (correctOpt) correctDisplay = correctOpt.textContent;
+        }
+
+        if (isCorrect) {
+          score++;
+          item.classList.add('correct');
+          fb.textContent = 'إجابة صحيحة! أحسنت يا بطل 🌟';
+        } else {
+          item.classList.add('wrong');
+          fb.textContent = `إجابة غير صحيحة — الإجابة الصحيحة هي: (${correctDisplay})`;
+        }
+      });
+
+      const pct = Math.round((score / totalQuestions) * 100);
+      const name = document.getElementById('studentName').value.trim();
+      document.getElementById('resultTitle').textContent = name ? `أحسنت يا ${name}! هذه نتيجتك:` : 'نتيجتك النهائية:';
+      document.getElementById('scoreNum').textContent = `${score} / ${totalQuestions}`;
+      document.getElementById('scorePct').textContent = `${pct}%`;
+
+      let msg = '';
+      if (score >= 18) {
+        msg = 'ممتاز ورائع جداً! أداؤك متميز، فخورون بك 🏆✨';
+      } else if (score >= 14) {
+        msg = 'جيد جداً! عمل رائع، راجع الإجابات البسيطة لتصل إلى الدرجة الكاملة 💪🌟';
+      } else if (score >= 10) {
+        msg = 'جيد! بداية موفقة، راجع الدرس وأعد المحاولة لتحصل على نتيجة أعلى 👍';
+      } else {
+        msg = 'لا تيأس! راجع مفاهيم الأحافير والوقود الأحفوري والتربة ثم أعد المحاولة، أنت قادر على النجاح 🌱';
+      }
+      document.getElementById('motivationText').textContent = msg;
+
+      const box = document.getElementById('resultBox');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetWorksheet() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+      document.querySelectorAll('select').forEach(s => s.value = '');
+      document.querySelectorAll('.question-item').forEach(item => {
+        item.classList.remove('correct', 'wrong');
+      });
+      document.getElementById('resultBox').style.display = 'none';
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+```[cite: 11]
+
+**تذكير سريع عند اللصق:** سمّي الملف `index.html` في خانة الاسم داخل مستودع `science-worksheet`، ثم اضغطي **Commit changes**، وبعدها فعّلي **Settings ← Pages** على `main` و`/ (root)`[cite: 11, 18].
